@@ -9,11 +9,15 @@
 <body>
 
 <nav class="navbar navbar-dark bg-dark px-4">
-    <a class="navbar-brand text-white" href="/">Sport Challenge</a>
+    <a class="navbar-brand text-white d-flex align-items-center" href="/">
+        <img src="/logo.png" width="30" class="me-2" alt="Logo">
+        Sport Challenge
+    </a>
 
     <div class="ms-auto">
         @auth
-            <span class="text-white me-3">
+            <a href="/dashboard" class="text-white text-decoration-none me-3">Dashboard</a>
+            <span class="text-info me-3">
                 {{ auth()->user()->name }}
             </span>
 

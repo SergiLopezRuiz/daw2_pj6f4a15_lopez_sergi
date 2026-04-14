@@ -14,5 +14,10 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->render(function (\Illuminate\Database\QueryException $e, \Illuminate\Http\Request $request) {
+            return response()->view('errors.database', [], 500);
+        });
+        $exceptions->render(function (\PDOException $e, \Illuminate\Http\Request $request) {
+            return response()->view('errors.database', [], 500);
+        });
     })->create();
