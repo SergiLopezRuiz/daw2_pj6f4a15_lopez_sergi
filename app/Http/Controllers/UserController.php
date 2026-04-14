@@ -10,6 +10,11 @@ class UserController extends Controller
 {
     public function index()
     {
+        if (auth()->user()->role !== 'Gestor') {
+            \Illuminate\Support\Facades\Auth::logout();
+            return redirect('/login')->withErrors(['error' => 'Acceso denegado.']);
+        }
+
         $users = User::all();
         return view('users.index', compact('users'));
     }
@@ -17,7 +22,8 @@ class UserController extends Controller
     public function create()
     {
         if (auth()->user()->role !== 'Gestor') {
-            return redirect('/dashboard');
+            \Illuminate\Support\Facades\Auth::logout();
+            return redirect('/login')->withErrors(['error' => 'Acceso denegado.']);
         }
 
         return view('users.create');
@@ -25,6 +31,11 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
+        if (auth()->user()->role !== 'Gestor') {
+            \Illuminate\Support\Facades\Auth::logout();
+            return redirect('/login')->withErrors(['error' => 'Acceso denegado.']);
+        }
+
         $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users,email',
@@ -45,7 +56,8 @@ class UserController extends Controller
     public function edit($id)
     {
         if (auth()->user()->role !== 'Gestor') {
-            return redirect('/dashboard');
+            \Illuminate\Support\Facades\Auth::logout();
+            return redirect('/login')->withErrors(['error' => 'Acceso denegado.']);
         }
 
         $user = User::findOrFail($id);
@@ -55,7 +67,8 @@ class UserController extends Controller
     public function update(Request $request, $id)
     {
         if (auth()->user()->role !== 'Gestor') {
-            return redirect('/dashboard');
+            \Illuminate\Support\Facades\Auth::logout();
+            return redirect('/login')->withErrors(['error' => 'Acceso denegado.']);
         }
 
         $user = User::findOrFail($id);
@@ -72,7 +85,8 @@ class UserController extends Controller
     public function destroy($id)
     {
         if (auth()->user()->role !== 'Gestor') {
-            return redirect('/dashboard');
+            \Illuminate\Support\Facades\Auth::logout();
+            return redirect('/login')->withErrors(['error' => 'Acceso denegado.']);
         }
 
         User::destroy($id);
@@ -82,7 +96,8 @@ class UserController extends Controller
     public function pdf()
     {
         if (auth()->user()->role !== 'Gestor') {
-            return redirect('/dashboard');
+            \Illuminate\Support\Facades\Auth::logout();
+            return redirect('/login')->withErrors(['error' => 'Acceso denegado.']);
         }
 
         $users = User::all();
