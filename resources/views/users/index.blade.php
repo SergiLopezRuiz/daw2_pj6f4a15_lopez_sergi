@@ -2,9 +2,9 @@
 
 @section('content')
 
-<h1 class="mb-4">👥 Usuaris</h1>
+<h1 class="mb-4">Usuaris</h1>
 
-<a href="/users/create" class="btn btn-primary mb-3">➕ Crear usuari</a>
+<a href="/users/create" class="btn btn-primary mb-3">Crear usuari</a>
 
 <table class="table table-bordered table-striped">
     <thead class="table-dark">
@@ -42,7 +42,7 @@
     </tbody>
 </table>
 
-<a href="/users/pdf" class="btn btn-success">📄 Descargar PDF</a>
+<a href="/users/pdf" class="btn btn-success">Descargar PDF</a>
 
 <a href="/dashboard" class="btn btn-secondary mt-2">Volver</a>
 

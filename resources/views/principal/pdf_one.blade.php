@@ -7,6 +7,7 @@
     <style>
         body {
             font-family: Arial, sans-serif;
+            margin: 40px;
         }
 
         h1 {
@@ -14,18 +15,20 @@
             margin-bottom: 30px;
         }
 
-        .card {
-            border: 1px solid black;
-            padding: 20px;
+        table {
             width: 100%;
+            border-collapse: collapse;
         }
 
-        .row {
-            margin-bottom: 10px;
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
         }
 
         .label {
             font-weight: bold;
+            width: 40%;
+            background-color: #f2f2f2;
         }
 
         .footer {
@@ -40,23 +43,60 @@
 
     <h1>Fitxa de l'esgrimista</h1>
 
-    <div class="card">
-
-        <div class="row"><span class="label">ID:</span> {{ $esgrimista->id }}</div>
-        <div class="row"><span class="label">Nom i cognoms:</span> {{ $esgrimista->nom_cognoms }}</div>
-        <div class="row"><span class="label">Número llicència:</span> {{ $esgrimista->num_llicencia }}</div>
-        <div class="row"><span class="label">Edat:</span> {{ $esgrimista->edat }}</div>
-        <div class="row"><span class="label">Pes:</span> {{ $esgrimista->pes }}</div>
-        <div class="row"><span class="label">Altura:</span> {{ $esgrimista->altura }}</div>
-        <div class="row"><span class="label">Data naixement:</span> {{ $esgrimista->data_naixement }}</div>
-        <div class="row"><span class="label">Arma:</span> {{ $esgrimista->arma }}</div>
-        <div class="row"><span class="label">Categoria:</span> {{ $esgrimista->categoria }}</div>
-        <div class="row"><span class="label">Club:</span> {{ $esgrimista->club }}</div>
-        <div class="row"><span class="label">Rànquing nacional:</span> {{ $esgrimista->ranquing_nacional }}</div>
-        <div class="row"><span class="label">Actiu:</span> {{ $esgrimista->actiu ? 'Sí' : 'No' }}</div>
-        <div class="row"><span class="label">Punts federació:</span> {{ $esgrimista->punts_federacio }}</div>
-
-    </div>
+    <table>
+        <tr>
+            <td class="label">ID</td>
+            <td>{{ $esgrimista->id }}</td>
+        </tr>
+        <tr>
+            <td class="label">Nom</td>
+            <td>{{ $esgrimista->nom_cognoms }}</td>
+        </tr>
+        <tr>
+            <td class="label">Llicència</td>
+            <td>{{ $esgrimista->num_llicencia }}</td>
+        </tr>
+        <tr>
+            <td class="label">Edat</td>
+            <td>{{ $esgrimista->edat }}</td>
+        </tr>
+        <tr>
+            <td class="label">Pes</td>
+            <td>{{ $esgrimista->pes }} kg</td>
+        </tr>
+        <tr>
+            <td class="label">Altura</td>
+            <td>{{ $esgrimista->altura }} m</td>
+        </tr>
+        <tr>
+            <td class="label">Data naixement</td>
+            <td>{{ $esgrimista->data_naixement }}</td>
+        </tr>
+        <tr>
+            <td class="label">Arma</td>
+            <td>{{ $esgrimista->arma }}</td>
+        </tr>
+        <tr>
+            <td class="label">Categoria</td>
+            <td>{{ $esgrimista->categoria }}</td>
+        </tr>
+        <tr>
+            <td class="label">Club</td>
+            <td>{{ $esgrimista->club }}</td>
+        </tr>
+        <tr>
+            <td class="label">Ranking</td>
+            <td>{{ $esgrimista->ranquing_nacional }}</td>
+        </tr>
+        <tr>
+            <td class="label">Punts</td>
+            <td>{{ $esgrimista->punts_federacio }}</td>
+        </tr>
+        <tr>
+            <td class="label">Actiu</td>
+            <td>{{ $esgrimista->actiu ? 'Sí' : 'No' }}</td>
+        </tr>
+    </table>
 
     <div class="footer">
         Generat el: {{ date('d/m/Y H:i') }}

@@ -2,14 +2,41 @@
 
 @section('content')
 
-<h1 class="mb-4">📊 Dashboard Gestor</h1>
+<div class="container mt-4">
 
-<div class="card p-3 mb-3">
-    <p><strong>Usuario:</strong> {{ auth()->user()->name }}</p>
-    <p><strong>Rol:</strong> {{ auth()->user()->role }}</p>
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-dark text-white">
+            Dashboard Gestor
+        </div>
+
+        <div class="card-body text-center">
+
+            <h1 class="mb-4">Dashboard Gestor</h1>
+
+            <div class="mb-3">
+                <strong>Usuario:</strong> {{ auth()->user()->name }}
+            </div>
+
+            <div class="mb-4">
+                <strong>Rol:</strong>
+                <span class="badge bg-success">
+                    {{ auth()->user()->role }}
+                </span>
+            </div>
+
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="/principal" class="btn btn-primary btn-lg">
+                    Gestionar esgrimistas
+                </a>
+
+                <a href="/users" class="btn btn-secondary btn-lg">
+                    Gestionar usuarios
+                </a>
+            </div>
+
+        </div>
+    </div>
+
 </div>
-
-<a href="/principal" class="btn btn-primary mb-2">⚔️ Gestionar esgrimistas</a>
-<a href="/users" class="btn btn-secondary">👥 Gestionar usuarios</a>
 
 @endsection

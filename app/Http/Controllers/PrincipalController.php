@@ -9,14 +9,14 @@ class PrincipalController extends Controller
 {
     public function index()
     {
-        $principals = Principal::all();
-        return view('principal.index', compact('principals'));
+        $esgrimistas = Principal::all();
+        return view('principal.index', compact('esgrimistas'));
     }
 
     public function create()
     {
         if (auth()->user()->role !== 'Gestor') {
-            return redirect('/dashboard');
+            abort(403);
         }
 
         return view('principal.create');
@@ -24,6 +24,10 @@ class PrincipalController extends Controller
 
     public function store(Request $request)
     {
+        if (auth()->user()->role !== 'Gestor') {
+            abort(403);
+        }
+
         Principal::create($request->all());
         return redirect('/principal');
     }
@@ -31,19 +35,17 @@ class PrincipalController extends Controller
     public function edit($id)
     {
         if (auth()->user()->role !== 'Gestor') {
-            return redirect('/dashboard');
+            abort(403);
         }
 
-        // 🔥 IMPORTANTE → el nombre debe coincidir con la vista
         $esgrimista = Principal::findOrFail($id);
-
         return view('principal.edit', compact('esgrimista'));
     }
 
     public function update(Request $request, $id)
     {
         if (auth()->user()->role !== 'Gestor') {
-            return redirect('/dashboard');
+            abort(403);
         }
 
         $esgrimista = Principal::findOrFail($id);
@@ -55,29 +57,24 @@ class PrincipalController extends Controller
     public function destroy($id)
     {
         if (auth()->user()->role !== 'Gestor') {
-            return redirect('/dashboard');
+            abort(403);
         }
 
         Principal::destroy($id);
-
         return redirect('/principal');
-    }
-
-    public function pdf()
-    {
-        $principals = Principal::all();
-
-        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('principal.pdf', compact('principals'));
-
-        return $pdf->download('esgrimistas.pdf');
     }
 
     public function pdfOne($id)
     {
         $esgrimista = Principal::findOrFail($id);
-
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('principal.pdf_one', compact('esgrimista'));
-
         return $pdf->download('esgrimista_'.$id.'.pdf');
+    }
+
+    public function pdf()
+    {
+        $esgrimistas = Principal::all();
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('principal.pdf', compact('esgrimistas'));
+        return $pdf->download('esgrimistas.pdf');
     }
 }
