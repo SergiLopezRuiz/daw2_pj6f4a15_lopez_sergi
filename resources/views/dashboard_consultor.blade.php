@@ -1,18 +1,36 @@
-<div style="background: #eee; padding: 10px; margin-bottom: 20px;">
-    
-    <span>Usuario: {{ auth()->user()->name }}</span>
+@extends('layouts.app')
 
-    <form method="POST" action="{{ route('logout') }}" style="display:inline;">
-        @csrf
-        <button type="submit">Logout</button>
-    </form>
+@section('content')
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-dark text-white">
+            Dashboard Consultor
+        </div>
+
+        <div class="card-body text-center">
+
+            <h1 class="mb-4">Dashboard Consultor</h1>
+
+            <div class="mb-3">
+                <strong>Usuario:</strong> {{ auth()->user()->name }}
+            </div>
+
+            <div class="mb-4">
+                <strong>Rol:</strong>
+                <span class="badge bg-info text-dark">
+                    {{ auth()->user()->role }}
+                </span>
+            </div>
+
+            <a href="/principal" class="btn btn-primary btn-lg">
+                Ver tabla principal
+            </a>
+
+        </div>
+    </div>
 
 </div>
 
-<h1>Dashboard Consultor</h1>
-
-<p>Usuari: {{ auth()->user()->name }}</p>
-<p>Rol: {{ auth()->user()->role }}</p>
-
-<a href="/principal">Veure taula principal</a>
-<br><br>
+@endsection

@@ -1,16 +1,15 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container mt-4">
 
-    <h2 class="mb-4">Editar esgrimista</h2>
+<div class="container mt-4">
+    <h2>Editar esgrimista</h2>
 
     <form method="POST" action="/principal/{{ $esgrimista->id }}">
         @csrf
         @method('PUT')
 
         <div class="row">
-
             <div class="col-md-6 mb-3">
                 <label>Nom i cognoms</label>
                 <input type="text" name="nom_cognoms" class="form-control" value="{{ $esgrimista->nom_cognoms }}">
@@ -43,12 +42,20 @@
 
             <div class="col-md-6 mb-3">
                 <label>Arma</label>
-                <input type="text" name="arma" class="form-control" value="{{ $esgrimista->arma }}">
+                <select name="arma" class="form-control">
+                    <option {{ $esgrimista->arma == 'Florete' ? 'selected' : '' }}>Florete</option>
+                    <option {{ $esgrimista->arma == 'Sabre' ? 'selected' : '' }}>Sabre</option>
+                    <option {{ $esgrimista->arma == 'Espasa' ? 'selected' : '' }}>Espasa</option>
+                </select>
             </div>
 
             <div class="col-md-6 mb-3">
                 <label>Categoria</label>
-                <input type="text" name="categoria" class="form-control" value="{{ $esgrimista->categoria }}">
+                <select name="categoria" class="form-control">
+                    <option {{ $esgrimista->categoria == 'Infantil' ? 'selected' : '' }}>Infantil</option>
+                    <option {{ $esgrimista->categoria == 'Cadet' ? 'selected' : '' }}>Cadet</option>
+                    <option {{ $esgrimista->categoria == 'Senior' ? 'selected' : '' }}>Senior</option>
+                </select>
             </div>
 
             <div class="col-md-6 mb-3">
@@ -69,16 +76,15 @@
                 </select>
             </div>
 
-            <div class="col-md-6 mb-3">
+            <div class="col-md-12 mb-3">
                 <label>Punts federació</label>
                 <input type="number" name="punts_federacio" class="form-control" value="{{ $esgrimista->punts_federacio }}">
             </div>
-
         </div>
 
         <button class="btn btn-warning">Actualizar</button>
         <a href="/principal" class="btn btn-secondary">Volver</a>
     </form>
-
 </div>
+
 @endsection
